@@ -1,0 +1,18 @@
+prek (FULL_VERSION) stable; urgency=low
+
+  ## 0.6.2
+
+  - check-json, check-jsonc, check-json5 and pretty-format-json share one
+    new parser: faster on large files, with more precise errors.
+  - `prek validate-config` catches unknown hook ids and invalid hook
+    settings; `--full` fetches missing revisions and checks every hook.
+  - Better inference of the Python version a hook needs.
+  - Release archives include THIRD_PARTY_NOTICES next to LICENSE.
+
+  ## 0.6.1
+
+  - On Git 2.54 or later, hooks are registered in Git config, and
+    `prek install --scope worktree|repo|global` controls where they run.
+
+  Older entries have been trimmed. The complete upstream changelog lives
+  at https://github.com/j178/prek/blob/master/CHANGELOG.md

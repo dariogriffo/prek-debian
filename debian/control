@@ -1,0 +1,29 @@
+Source: prek
+Section: devel
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), wget, ca-certificates
+Standards-Version: 4.6.2
+Homepage: https://prek.j178.dev/
+Rules-Requires-Root: no
+
+Package: prek
+Architecture: amd64 arm64 ppc64el riscv64
+Depends: ${misc:Depends}, ${prek:Depends}, libgcc-s1, git
+Description: fast Git hook manager, a drop-in alternative to pre-commit
+ prek runs the hooks a project defines (formatters, linters, secret
+ scanners or any command) before each commit, on demand, or in CI. It
+ reads existing .pre-commit-config.yaml files unchanged (and its own
+ prek.toml), so it replaces pre-commit without touching a project's
+ setup, and it is a single Rust binary with no Python runtime. It runs
+ hooks in parallel, supports monorepos with nested configurations and
+ ships common hooks built in.
+ .
+ Hook repositories and the toolchains they need (Python through uv,
+ Node.js, Go, Rust and others) are downloaded on first use into the
+ user's cache, ~/.cache/prek (PREK_HOME overrides it), never into the
+ system. The package installs only the "prek" command: it does not
+ provide a "pre-commit" command and can be installed next to Debian's
+ pre-commit package. prek never upgrades itself here ("prek self update"
+ only works for upstream's standalone installer): updates come through
+ apt. Bash, zsh and fish completions are included.
